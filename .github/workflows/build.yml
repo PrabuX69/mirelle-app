@@ -24,6 +24,10 @@ jobs:
       - name: Install Bubblewrap
         run: npm i -g @bubblewrap/cli
 
+      - name: Configure Bubblewrap Paths
+        run: |
+          bubblewrap updateConfig --jdkPath="$JAVA_HOME" --androidSdkPath="/usr/local/lib/android/sdk"
+
       - name: Generate Keystore
         run: |
           keytool -genkey -v -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 -storepass velora123 -keypass velora123 -dname "CN=Velora, OU=App, O=Velora, L=City, S=State, C=ID"
@@ -54,7 +58,11 @@ jobs:
           }' > twa-manifest.json
 
       - name: Build APK
-        run: bubblewrap build --manifest twa-manifest.json
+        run: bubblewrap build --manifest twa-manifest.json --skipSigning
+
+      - name: Sign APK
+        run: |
+          jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore android.keystore -storepass velora123 -keypass velora123 app-release-unsigned.apk android
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
