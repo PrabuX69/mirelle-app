@@ -24,9 +24,10 @@ jobs:
       - name: Install Bubblewrap
         run: npm i -g @bubblewrap/cli
 
-      - name: Configure Bubblewrap Paths
+      - name: Pre-configure Bubblewrap Paths
         run: |
-          bubblewrap updateConfig --jdkPath="$JAVA_HOME" --androidSdkPath="/usr/local/lib/android/sdk"
+          mkdir -p ~/.bubblewrap
+          echo '{"jdkPath":"'"$JAVA_HOME"'","androidSdkPath":"/usr/local/lib/android/sdk"}' > ~/.bubblewrap/config.json
 
       - name: Generate Keystore
         run: |
