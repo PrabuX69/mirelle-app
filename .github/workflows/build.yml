@@ -27,7 +27,8 @@ jobs:
       - name: Pre-configure Bubblewrap Paths
         run: |
           mkdir -p ~/.bubblewrap
-          echo '{"jdkPath":"'"$JAVA_HOME"'","androidSdkPath":"/usr/local/lib/android/sdk"}' > ~/.bubblewrap/config.json
+          # Arahkan langsung ke folder yang berisi bin/sdkmanager
+          echo '{"jdkPath":"'"$JAVA_HOME"'","androidSdkPath":"/usr/local/lib/android/sdk/cmdline-tools/latest"}' > ~/.bubblewrap/config.json
 
       - name: Generate Keystore
         run: |
